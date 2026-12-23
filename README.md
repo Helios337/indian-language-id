@@ -58,6 +58,18 @@ Next, I would train on more sources and add background noise to the training cli
 
 ## How it works
 
+```mermaid
+flowchart TD
+    speech["3 seconds of speech"] --> clean["Trim silence and match the loudness"]
+    clean --> spec["Log-mel spectrogram"]
+    spec --> cnn["Small CNN<br/>trained from scratch"]
+    clean --> w2v["wav2vec2, layer 12<br/>used without changes"]
+    w2v --> lda["LDA classifier"]
+    cnn --> test["Tests on new speakers,<br/>new sources and phone audio"]
+    lda --> test
+    test --> demo["Live demo<br/>language, or Not sure"]
+```
+
 1. **Prepare the data.** Trim silence, cut 3-second clips and match the loudness. Training uses equal numbers of male and female recordings.
 2. **Train a small CNN** (0.24 million parameters) on log-mel spectrograms.
 3. **Use wav2vec2 without changing it.** Average the output of layer 12 over time, then train a simple classifier (LDA) on it.
