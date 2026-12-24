@@ -1,0 +1,6 @@
+# Speech clips and models made by the notebooks
+data/
+
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
