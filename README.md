@@ -101,6 +101,36 @@ The notebooks then save their files in a `data` folder.
 pip install jupyter torch transformers librosa soundfile scipy scikit-learn pandas matplotlib requests pyarrow huggingface_hub joblib "gradio>=5.20"
 ```
 
+## Use it on your own recordings
+
+```bash
+python identify.py recording.wav another.mp3
+```
+
+It prints one line per file: the language, how sure the model is, and the runner-up.
+Below 50% it says "not sure" instead of guessing.
+It listens to the first 15 seconds of speech and gives the same answer as the demo in Notebook 3.
+
+The command needs the classifier that Notebook 2 saves in `data/models/`.
+If you ran the notebooks in Colab, copy `wav2vec2_classifier.joblib` there from `indian-language-id/models` in your Google Drive.
+The first run also downloads wav2vec2 (1.3 GB).
+
+## Test it
+
+```bash
+pip install -r tests/requirements.txt
+pytest
+```
+
+The tests need no downloads, no GPU and no trained models.
+They read the functions straight out of the notebooks and check that:
+
+- every cell is valid, and the saved run was complete and in order;
+- code that Notebook 3 repeats from Notebooks 1 and 2 still behaves the same;
+- `identify.py` gives the same answers as the demo, with a tiny model in place of the real one;
+- the clips, the spectrograms and the simulated phone line are what this page says they are;
+- the numbers on this page are the ones the notebooks printed.
+
 ## Data and model credits
 
 - [FLEURS](https://huggingface.co/datasets/google/fleurs) by Google (CC BY 4.0): training and testing
@@ -110,3 +140,8 @@ pip install jupyter torch transformers librosa soundfile scipy scikit-learn pand
 
 The datasets are not included in this repository, except for a few short FLEURS example clips inside Notebook 1.
 Check each source's licence before you reuse its data.
+
+## Licence
+
+The code is under the [MIT License](LICENSE).
+The speech clips and the pretrained model have their own licences, listed above.

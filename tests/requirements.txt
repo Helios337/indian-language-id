@@ -1,0 +1,12 @@
+ipython
+joblib
+librosa
+nbformat
+numpy
+pandas
+pytest
+scikit-learn
+scipy
+soundfile
+torch
+transformers
